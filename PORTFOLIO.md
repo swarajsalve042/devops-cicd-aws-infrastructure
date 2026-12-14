@@ -85,6 +85,8 @@ A Node.js delivery project demonstrating automated tests, Docker image builds an
 
 *Deployment boundary: ECR image publishing and temporary CI smoke tests are verified. A permanent ECS/Fargate service or production Kubernetes cluster is not claimed as deployed. ECS service launch remains paused under the ₹0 deployment-test budget. Jenkins execution on a configured agent and real-host Terraform/Ansible execution are not claimed.*
 
+**Additional EC2 deployment lab:** [EC2 + ECR + CloudWatch project](https://github.com/swarajsalve042/devops-cicd-aws-infrastructure/tree/main/ec2-ecr-cloudwatch) — Terraform source for pulling the existing ECR image onto EC2, sending Docker logs to CloudWatch Logs, and creating CPU/status alarms. The configuration is opt-in and is **not deployed or yet CLI-validated**; the default is no resource creation.
+
 ### 7. Online Medical & Hospital Management System
 **PHP 8.1+ · MySQL · PDO · HTML · CSS**
 
