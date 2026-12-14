@@ -29,6 +29,8 @@ A Terraform learning project that deploys the existing Node.js Docker image from
 
 ## Validate without deploying
 
+The repository includes a GitHub Actions workflow that runs formatting and Terraform validation only; it does not authenticate to AWS or provision resources.
+
 Install Terraform and AWS CLI in a suitable environment, then:
 
 ```bash
