@@ -139,3 +139,8 @@ See [the full nine-repository verification audit](docs/PROJECT_VERIFICATION_AUDI
 ## Run the Jenkins pipeline
 
 The Jenkinsfile includes an agent preflight for Node.js 20+, npm, Docker CLI, and Docker daemon access. Follow the [Jenkins execution runbook](JENKINS_RUNBOOK.md) to configure a real Jenkins Pipeline job and capture live build evidence. The ephemeral Jenkins workflow above executes the Jenkinsfile on a temporary Jenkins controller; it does not provision a persistent Jenkins service.
+
+
+## Additional project: EC2 + ECR + CloudWatch
+
+A separate Terraform lab is available in [`ec2-ecr-cloudwatch/`](ec2-ecr-cloudwatch/README.md). It documents pulling the existing ECR image onto EC2, streaming Docker logs to CloudWatch Logs, and monitoring CPU and instance status. The deployment is **not performed** and is disabled by default behind an explicit cost-approval gate. See the project README for validation and cost safeguards.
