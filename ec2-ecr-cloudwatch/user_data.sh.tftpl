@@ -1,0 +1,25 @@
+#!/bin/bash
+set -euxo pipefail
+
+dnf update -y
+dnf install -y docker
+systemctl enable --now docker
+
+# Amazon Linux 2023 includes AWS CLI v2 in its standard repositories/images.
+aws --version
+
+aws ecr get-login-password --region ${aws_region} \
+  | docker login --username AWS --password-stdin "$(echo "${image_uri}" | cut -d/ -f1)"
+
+docker pull "${image_uri}"
+
+docker run -d \
+  --name nodejs-app \
+  --restart unless-stopped \
+  -p 80:${container_port} \
+  --log-driver=awslogs \
+  --log-opt awslogs-region=${aws_region} \
+  --log-opt awslogs-group=${log_group} \
+  --log-opt awslogs-stream=application \
+  --log-opt awslogs-create-group=false \
+  "${image_uri}"
