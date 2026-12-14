@@ -10,6 +10,12 @@ variable "image_uri" {
   default     = "079131597175.dkr.ecr.ap-south-1.amazonaws.com/nodejs-app:latest"
 }
 
+variable "ecr_repository_arn" {
+  description = "ARN of the existing ECR repository that contains the application image."
+  type        = string
+  default     = "arn:aws:ecr:ap-south-1:079131597175:repository/nodejs-app"
+}
+
 variable "enable_ec2" {
   description = "Must be true, together with the explicit cost approval string, to create billable AWS resources."
   type        = bool
