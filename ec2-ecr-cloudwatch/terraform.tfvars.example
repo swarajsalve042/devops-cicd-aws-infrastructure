@@ -1,0 +1,9 @@
+# Safe default: Terraform creates no EC2, security group, IAM, log group, or alarm resources.
+enable_ec2    = false
+cost_approval = ""
+
+aws_region = "ap-south-1"
+image_uri  = "079131597175.dkr.ecr.ap-south-1.amazonaws.com/nodejs-app:latest"
+
+# Before any real deployment, restrict this to your public IP/32.
+http_ingress_cidr = "YOUR_PUBLIC_IP/32"
