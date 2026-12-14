@@ -1,0 +1,40 @@
+name: EC2 ECR CloudWatch Terraform Validation
+
+on:
+  push:
+    paths:
+      - "ec2-ecr-cloudwatch/**"
+      - ".github/workflows/terraform-ec2-lab.yml"
+  pull_request:
+    paths:
+      - "ec2-ecr-cloudwatch/**"
+      - ".github/workflows/terraform-ec2-lab.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Format and validate Terraform (no AWS deployment)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ec2-ecr-cloudwatch
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.8.5
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive
+
+      - name: Initialize without backend
+        run: terraform init -backend=false -input=false
+
+      - name: Validate configuration
+        run: terraform validate
