@@ -23,17 +23,20 @@ locals {
 }
 
 data "aws_vpc" "default" {
+  count   = local.deployment_enabled ? 1 : 0
   default = true
 }
 
 data "aws_subnets" "default" {
+  count = local.deployment_enabled ? 1 : 0
   filter {
     name   = "vpc-id"
-    values = [data.aws_vpc.default.id]
+    values = [data.aws_vpc.default[0].id]
   }
 }
 
 data "aws_ami" "amazon_linux" {
+  count       = local.deployment_enabled ? 1 : 0
   most_recent = true
   owners      = ["amazon"]
 
@@ -52,7 +55,7 @@ resource "aws_security_group" "web" {
   count       = local.deployment_enabled ? 1 : 0
   name        = "${local.name_prefix}-web"
   description = "HTTP access to the demo app; no SSH ingress"
-  vpc_id      = data.aws_vpc.default.id
+  vpc_id      = data.aws_vpc.default[0].id
 
   ingress {
     description = "HTTP demo endpoint"
@@ -141,9 +144,9 @@ resource "aws_cloudwatch_log_group" "app" {
 
 resource "aws_instance" "app" {
   count                       = local.deployment_enabled ? 1 : 0
-  ami                         = data.aws_ami.amazon_linux.id
+  ami                         = data.aws_ami.amazon_linux[0].id
   instance_type               = var.instance_type
-  subnet_id                   = data.aws_subnets.default.ids[0]
+  subnet_id                   = data.aws_subnets.default[0].ids[0]
   vpc_security_group_ids      = [aws_security_group.web[0].id]
   iam_instance_profile        = aws_iam_instance_profile.ec2[0].name
   associate_public_ip_address = true
