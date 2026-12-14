@@ -153,9 +153,9 @@ resource "aws_instance" "app" {
   user_data_replace_on_change = true
 
   user_data = templatefile("${path.module}/user_data.sh.tftpl", {
-    aws_region   = var.aws_region
-    image_uri    = var.image_uri
-    log_group    = aws_cloudwatch_log_group.app[0].name
+    aws_region    = var.aws_region
+    image_uri     = var.image_uri
+    log_group     = aws_cloudwatch_log_group.app[0].name
     container_port = var.container_port
   })
 
