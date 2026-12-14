@@ -37,7 +37,7 @@ variable "instance_type" {
 variable "http_ingress_cidr" {
   description = "CIDR allowed to access the demo over HTTP. Restrict this to your own public IP/32 where possible."
   type        = string
-  default     = "0.0.0.0/0"
+  default     = "127.0.0.1/32"
 }
 
 variable "container_port" {
