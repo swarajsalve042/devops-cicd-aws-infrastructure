@@ -97,15 +97,20 @@ resource "aws_iam_role_policy" "ecr_logs" {
     Version = "2012-10-17"
     Statement = [
       {
-        Sid    = "PullImageFromECR"
+        Sid      = "GetECRAuthorizationToken"
+        Effect   = "Allow"
+        Action   = ["ecr:GetAuthorizationToken"]
+        Resource = "*"
+      },
+      {
+        Sid    = "PullFromSpecificECRRepository"
         Effect = "Allow"
         Action = [
-          "ecr:GetAuthorizationToken",
           "ecr:BatchCheckLayerAvailability",
           "ecr:GetDownloadUrlForLayer",
           "ecr:BatchGetImage"
         ]
-        Resource = "*"
+        Resource = var.ecr_repository_arn
       },
       {
         Sid    = "WriteApplicationLogs"
