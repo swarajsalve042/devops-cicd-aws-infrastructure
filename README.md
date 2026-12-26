@@ -144,3 +144,20 @@ The Jenkinsfile includes an agent preflight for Node.js 20+, npm, Docker CLI, an
 ## Additional project: EC2 + ECR + CloudWatch
 
 A separate Terraform lab is available in [`ec2-ecr-cloudwatch/`](ec2-ecr-cloudwatch/README.md). It documents pulling the existing ECR image onto EC2, streaming Docker logs to CloudWatch Logs, and monitoring CPU and instance status. The deployment is **not performed** and is disabled by default behind an explicit cost-approval gate. See the project README for validation and cost safeguards.
+
+
+## Selenium UI Automation Testing
+
+A separate JavaScript + Selenium WebDriver test suite is available in [`automation/selenium-login/`](automation/selenium-login/README.md). It uses the Page Object Model and Mocha to cover valid login, incorrect password, unknown username, empty fields and missing password scenarios.
+
+[![Selenium Login Automation](https://github.com/swarajsalve042/devops-cicd-aws-infrastructure/actions/workflows/selenium-login-automation.yml/badge.svg)](https://github.com/swarajsalve042/devops-cicd-aws-infrastructure/actions/workflows/selenium-login-automation.yml)
+
+Run it from the project directory:
+
+```bash
+cd automation/selenium-login
+npm install
+npm test
+```
+
+The suite runs in GitHub Actions on matching pushes, pull requests and manual dispatch. A successful workflow run is required before claiming the tests have passed.
