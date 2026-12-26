@@ -33,7 +33,7 @@ class LoginPage {
       10000
     );
     await this.driver.wait(until.elementIsVisible(flash), 5000);
-    return (await flash.getText()).replace(/[×\n]/g, " ").trim();
+    return (await flash.getText()).replace(/×/g, " ").replace(/\s+/g, " ").trim();
   }
 
   async isSecureAreaDisplayed() {
