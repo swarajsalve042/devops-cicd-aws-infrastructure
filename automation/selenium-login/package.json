@@ -1,0 +1,20 @@
+{
+  "name": "selenium-login-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Maintainable browser automation suite using Selenium WebDriver, JavaScript, Mocha and Page Object Model.",
+  "scripts": {
+    "test": "mocha --timeout 30000 --reporter spec",
+    "test:headed": "cross-env HEADLESS=false mocha --timeout 30000 --reporter spec"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "selenium-webdriver": "^4.27.0"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "mocha": "^11.0.0"
+  }
+}
